@@ -174,3 +174,7 @@ noise):
   2027. Same breadcrumbs show CUDA memory overcommitment (9.9 GB of 8 GB) before the crash —
   probably from a GPU effect (Denoise at 4K?), see plugins/denoise/PROGRESS.md. Cause not yet
   identified; owner asked what was happening at the time.
+- Owner: the crash happened right after starting Premiere 2026, without doing anything. The
+  Conductor panel was docked, so it loaded and drew its canvases at start-up; Premiere 2026 has
+  an older UXP runtime and Conductor was only ever run in 2027. 0.1.5 requires Premiere 27.0
+  (`minVersion`), so 2026 does not load it. Not proven to be the cause.
