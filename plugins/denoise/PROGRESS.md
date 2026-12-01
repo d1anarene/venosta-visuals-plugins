@@ -195,3 +195,11 @@ Historical findings below are limited by the current review in `docs/RESEARCH.md
   estimate 1e-6 relative; bottom-up frames of odd height average a mirrored 2x2 grid (checked
   against the clean image instead). Expected roughly a quarter of the filter time; not measured
   in the host yet.
+
+## 2026-12-01 — GPU memory warning in a crash report (not the crash itself)
+
+- Windows crash report (Premiere 26.5.3, GTX 1080 8 GB) shows "GPU Memory Overcommitment"
+  breadcrumbs (usage up to 9.9 GB, Premiere's hard limit 6.1 GB) shortly before a UXP crash.
+  If Denoise was on a 4K clip: each CUDA renderer holds 9 full-frame float4 buffers (~1.2 GB at
+  4K) plus the pyramid, and Premiere may create several effect instances. To do: measure and cut
+  (share buffers between instances, half-float scratch planes, free on idle).

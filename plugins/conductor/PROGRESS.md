@@ -165,3 +165,12 @@ noise):
 - 0.1.4 feeds the MP3 to mpg123 in 64 KB pieces and yields between them (tests: same samples as
   one piece, many steps, cancellable), shows progress and the total read time under step 1, and
   a new click cancels an unfinished load.
+
+## 2026-12-01 — crash report from Windows (Premiere Pro 26.5.3, GTX 1080)
+
+- Access violation (read at 0xa0) inside `libdynamic-napi.dll` (UXP JavaScript runtime) on the
+  scripting thread, in `dvauxphost::queue::JsTaskQueue::execute`, 64 s after start; UXP plugins
+  loaded: Conductor and Track Range Exporter. Note: this was **Premiere Pro 2026 (26.5.3)**, not
+  2027. Same breadcrumbs show CUDA memory overcommitment (9.9 GB of 8 GB) before the crash —
+  probably from a GPU effect (Denoise at 4K?), see plugins/denoise/PROGRESS.md. Cause not yet
+  identified; owner asked what was happening at the time.
